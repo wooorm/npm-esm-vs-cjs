@@ -3,6 +3,7 @@
 *.map
 *.tsbuildinfo
 .DS_Store
+.env
 coverage/
 node_modules/
 yarn.lock

@@ -4,7 +4,13 @@
 
 /**
  * @typedef {'cjs' | 'dual' | 'esm' | 'faux'} Style
- *   Style.
+ *   Kind of code a package exposes;
+ *   `'esm'` is such as `type: 'module'` in `package.json`,
+ *   `'dual'` is such as both `import` and `require` conditions in an export
+ *   map,
+ *   `'faux'` is a `module` field in `package.json`,
+ *   supported by some old bundlers,
+ *   and `'cjs'` is anything else.
  */
 
 import fs from 'node:fs/promises'
@@ -122,7 +128,7 @@ console.error('done!')
  * Sleep.
  *
  * @param {number} ms
- *   Miliseconds to sleep.
+ *   Milliseconds to sleep.
  * @returns {Promise<undefined>}
  *   Nothing.
  */
@@ -138,9 +144,10 @@ function sleep(ms) {
  * Analyze a packument.
  *
  * @param {Packument & PackumentResult} result
- *   Result.
+ *   Packument.
  * @returns {Style | undefined}
- *   Style.
+ *   Style,
+ *   or `undefined` if the package is likely spam.
  */
 function analyzePackument(result) {
   const {latest} = result['dist-tags'] || {}
@@ -262,7 +269,7 @@ function analyzePackument(result) {
    * Analyze a value in `package.json`.
    *
    * @param {unknown} value
-   *   Thing.
+   *   Value.
    * @param {string} path
    *   Path in `package.json`.
    * @returns {undefined}

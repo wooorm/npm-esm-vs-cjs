@@ -9,9 +9,14 @@ Data on the share of ESM vs CJS on the public npm registry.
 * [What is this?](#what-is-this)
 * [When should I use this?](#when-should-i-use-this)
 * [Data](#data)
-* [Scripts](#scripts)
-* [Contribute](#contribute)
+* [Install](#install)
+* [Use](#use)
+  * [`script/crawl.js`](#scriptcrawljs)
+  * [`script/analyze.js`](#scriptanalyzejs)
+* [Compatibility](#compatibility)
 * [Security](#security)
+* [Related](#related)
+* [Contribute](#contribute)
 * [License](#license)
 
 ## What is this?
@@ -20,11 +25,15 @@ This repository contains (historical) data on
 [high-impact][github-npm-high-impact] (popular)
 packages and what kind of code they expose:
 
-* ESM — such as `type: 'module'` in `package.json`
-* dual — such as both `import` and `require` conditions in export map
-* faux ESM — `module` field in `package.json`,
+* ESM —
+  such as `type: 'module'` in `package.json`
+* dual —
+  such as both `import` and `require` conditions in an export map
+* faux ESM —
+  a `module` field in `package.json`,
   supported by some old bundlers
-* CJS — anything else (except for `@types/*`)
+* CJS —
+  anything else (except for `@types/*`)
 
 ## When should I use this?
 
@@ -55,9 +64,9 @@ date,total,esm,dual,faux,cjs
 ```
 
 > 👉 **Note**:
-> the crawl of `2025-12-04` moves to `ecosyste.ms` from `libraries.io` and npm
-> itself,
-> that gives a larger list of popular packages,
+> the crawl of `2025-12-04` moves to `ecosyste.ms` from `libraries.io` and
+> npm itself,
+> which gives a larger list of popular packages,
 > particularly more packages that are depended on a lot.
 
 > 👉 **Note**:
@@ -69,43 +78,85 @@ date,total,esm,dual,faux,cjs
 > on the date of `2022-11-04`,
 > as I had the results of all packages,
 > but not which of them were popular back then.
-> Later dates will use a list of what’s popular on that date.
+> Later dates use a list of what’s popular on that date.
 
 > 👉 **Note**:
 > not all of these packages are popular.
-> There are some false-positives,
-> such that download counts can be gamed,
-> and that `libraries.io` sometimes thinks that a fork of webpack or so is
-> actually webpack.
+> There are some false positives,
+> because download counts can be gamed,
+> and because `libraries.io` sometimes thinks that a fork of webpack or so
+> is actually webpack.
 
 > 👉 **Note**:
 > while `@types/*` packages are filtered out in the above counts,
-> it is likely that there are other packages included that aren’t really code,
+> it is likely that there are other packages included that aren’t really
+> code,
 > particularly in the CJS category (as that’s the default).
 
-## Scripts
+## Install
 
-This repo includes scripts to crawl npm and analyze the results.
-You need a `NPM_TOKEN` environment variable with a token to crawl npm.
+This repository is not published to npm.
+To crawl or analyze yourself,
+clone it and install its dependencies with [npm][npmjs-install]:
+
+```sh
+git clone https://github.com/wooorm/npm-esm-vs-cjs.git
+cd npm-esm-vs-cjs
+npm install
+```
+
+## Use
+
+This repository includes scripts to crawl npm and analyze the results.
+
+### `script/crawl.js`
 
 [`script/crawl.js`][file-script-crawl] analyzes the `package.json` files of
-`latest` releases of [high-impact][github-npm-high-impact] npm packages.
-This script finishes in about 15 minutes.
+the `latest` releases of [high-impact][github-npm-high-impact] npm packages
+and writes the results to `data/yyyy-mm-dd.json`.
+It finishes in about 15 minutes.
 You should likely first contribute to `npm-high-impact` though!
 
-[`script/analyze.js`][file-script-analyze] analyzes the data files and
-generates SVG and CSV files from them.
-After running that,
-please copy/paste the new `.csv` into this readme above.
+You need an npm token in an `NPM_TOKEN` environment variable,
+or in a `.env` file:
+
+```sh
+NPM_TOKEN=xxx node script/crawl.js
+```
+
+### `script/analyze.js`
+
+[`script/analyze.js`][file-script-analyze] analyzes the files in `data/` and
+generates [`index.svg`][file-svg] and [`index.csv`][file-csv] from them:
+
+```sh
+node script/analyze.js
+```
+
+After running it,
+please copy/paste the new `index.csv` into this readme above.
+
+## Compatibility
+
+The scripts are compatible with maintained versions of Node.js.
+They currently need Node.js 22.22.2+,
+24.15.0+,
+or 26+.
+
+## Security
+
+The crawl script sends your npm token to the npm registry.
+Do not commit your `.env` file.
+
+## Related
+
+* [`wooorm/npm-high-impact`][github-npm-high-impact]
+  — the high-impact (popular) packages of npm
 
 ## Contribute
 
 Yes please!
-See [*How to Contribute to Open Source*][opensource-guide-contribute].
-
-## Security
-
-This package is safe.
+See [How to Contribute to Open Source][opensource-guide-contribute].
 
 ## License
 
@@ -128,6 +179,8 @@ This package is safe.
 [file-svg]: index.svg
 
 [github-npm-high-impact]: https://github.com/wooorm/npm-high-impact
+
+[npmjs-install]: https://docs.npmjs.com/cli/install
 
 [opensource-guide-contribute]: https://opensource.guide/how-to-contribute/
 
