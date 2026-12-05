@@ -109,7 +109,7 @@ while (true) {
       destination,
       JSON.stringify(allResults, undefined, 2) + '\n'
     )
-  })
+  }, 0)
 
   slice++
 }
@@ -119,6 +119,8 @@ await fs.writeFile(destination, JSON.stringify(allResults, undefined, 2) + '\n')
 console.error('done!')
 
 /**
+ * Sleep.
+ *
  * @param {number} ms
  *   Miliseconds to sleep.
  * @returns {Promise<undefined>}
@@ -133,6 +135,8 @@ function sleep(ms) {
 }
 
 /**
+ * Analyze a packument.
+ *
  * @param {Packument & PackumentResult} result
  *   Result.
  * @returns {Style | undefined}
@@ -163,7 +167,7 @@ function analyzePackument(result) {
       /tea protocol/.test(packument.readme)) ||
     /tea protocol/.test(packument.description || '') ||
     /tea\.xyz/.test(packument.description || '') ||
-    /^tea-?[a-z\d]+$/.test(packument.name)
+    /^tea-?[\da-z]+$/.test(packument.name)
   ) {
     console.error('tea protocol package: %s, likely spam', result.name)
     return
@@ -179,7 +183,7 @@ function analyzePackument(result) {
     return
   }
 
-  if (/^sum-[a-z\d]+$/.test(packument.name)) {
+  if (/^sum-[\da-z]+$/.test(packument.name)) {
     console.error('weird vietnamese package %s, likely spam', result.name)
     return
   }
@@ -255,6 +259,8 @@ function analyzePackument(result) {
   return style
 
   /**
+   * Analyze a value in `package.json`.
+   *
    * @param {unknown} value
    *   Thing.
    * @param {string} path
